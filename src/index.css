@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SICAM - HR SaaS Design System
+   Industrial, sober, professional. Red / White / Black / Greys.
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base surfaces */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Brand */
+    --primary: 0 65% 42%;            /* #B82828-ish, sober red */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 0 65% 36%;
+
+    /* Neutrals */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 0% 95%;
+    --accent-foreground: 0 0% 12%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 55% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+
+    --info: 210 80% 45%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 0 65% 42%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar (RH admin) */
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 88%;
+    --sidebar-primary: 0 65% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 0 65% 48%;
+
+    /* Kiosk specific */
+    --kiosk-bg: 0 0% 97%;
+    --kiosk-surface: 0 0% 100%;
+    --kiosk-tile: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 65% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 65% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+  }
+  h1,h2,h3,h4 { @apply font-semibold tracking-tight; }
+}
+
+@layer components {
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+  .kiosk-tile {
+    @apply bg-card border border-border rounded-xl p-8 flex flex-col items-center justify-center text-center
+           transition-all hover:border-primary hover:shadow-lg active:scale-[0.98] cursor-pointer;
+  }
+
+  .kiosk-shell {
+    @apply min-h-screen bg-kiosk-bg flex items-center justify-center p-4;
+  }
+  .kiosk-phone {
+    @apply w-full max-w-[420px] min-h-[calc(100vh-2rem)] bg-card border border-border rounded-3xl shadow-xl overflow-hidden;
+  }
+  .kiosk-page {
+    @apply p-5 pb-8;
+  }
+  .kiosk-button {
+    @apply w-full h-16 rounded-2xl text-lg font-semibold flex items-center justify-between px-5
+           bg-foreground text-background active:scale-[0.99] transition-transform;
+  }
+  .kiosk-button-secondary {
+    @apply w-full h-16 rounded-2xl text-lg font-semibold flex items-center justify-between px-5
+           bg-card text-foreground border border-border active:scale-[0.99] transition-transform;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
