@@ -11,7 +11,7 @@ import { Loader2 } from "lucide-react";
 const HRLogin = () => {
   const { loginHR } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("rh@saida-group.com");
+  const [email, setEmail] = useState("rh@sicam.tn");
   const [password, setPassword] = useState("demo123");
   const [loading, setLoading] = useState(false);
 

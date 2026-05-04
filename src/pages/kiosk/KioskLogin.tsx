@@ -52,7 +52,7 @@ const KioskLogin = () => {
                 autoFocus
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
-                placeholder="ex. SG-1042"
+                placeholder="ex. SC-1042"
                 className="h-16 text-2xl text-center font-mono tracking-widest"
               />
             </div>

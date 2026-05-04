@@ -105,12 +105,19 @@ export const requests: HRRequest[] = [
 ];
 
 export const documents: DocumentItem[] = [
-  { id: "d1", employeeId: "e1", name: "Fiche_paie_Mars_2026.pdf", type: "PDF", date: daysAgo(1), sizeKb: 142, relatedRequestId: "r1" },
-  { id: "d2", employeeId: "e1", name: "Attestation_travail_2026.pdf", type: "PDF", date: daysAgo(13), sizeKb: 98, relatedRequestId: "r8" },
-  { id: "d3", employeeId: "e2", name: "Attestation_banque.pdf", type: "PDF", date: daysAgo(2), sizeKb: 88, relatedRequestId: "r3" },
-  { id: "d4", employeeId: "e10", name: "Validation_conge_avril.pdf", type: "PDF", date: daysAgo(18), sizeKb: 64, relatedRequestId: "r9" },
-  { id: "d5", employeeId: "e1", name: "Contrat_travail.pdf", type: "PDF", date: "2019-03-12T08:00:00Z", sizeKb: 312 },
-  { id: "d6", employeeId: "e3", name: "Reglement_interieur.pdf", type: "PDF", date: daysAgo(60), sizeKb: 220 },
+  // Bulletins de paie (kiosque)
+  { id: "d1", employeeId: "e1", name: "Fiche_paie_Avril_2026.pdf", type: "PDF", date: daysAgo(0), sizeKb: 148 },
+  { id: "d2", employeeId: "e1", name: "Fiche_paie_Mars_2026.pdf", type: "PDF", date: daysAgo(30), sizeKb: 145, relatedRequestId: "r1" },
+  { id: "d3", employeeId: "e1", name: "Fiche_paie_Fevrier_2026.pdf", type: "PDF", date: daysAgo(60), sizeKb: 144 },
+  { id: "d4", employeeId: "e1", name: "Fiche_paie_Janvier_2026.pdf", type: "PDF", date: daysAgo(90), sizeKb: 143 },
+
+  { id: "d5", employeeId: "e7", name: "Fiche_paie_Mars_2026.pdf", type: "PDF", date: daysAgo(28), sizeKb: 141, relatedRequestId: "r6" },
+  { id: "d6", employeeId: "e7", name: "Fiche_paie_Fevrier_2026.pdf", type: "PDF", date: daysAgo(58), sizeKb: 140 },
+  { id: "d7", employeeId: "e7", name: "Fiche_paie_Janvier_2026.pdf", type: "PDF", date: daysAgo(88), sizeKb: 139 },
+
+  // Autres documents (RH) — gardés pour l’admin / futures vues, mais pas affichés dans l’écran “Bulletin de paie”
+  { id: "d8", employeeId: "e1", name: "Attestation_travail_2026.pdf", type: "PDF", date: daysAgo(13), sizeKb: 98, relatedRequestId: "r8" },
+  { id: "d9", employeeId: "e2", name: "Attestation_banque.pdf", type: "PDF", date: daysAgo(2), sizeKb: 88, relatedRequestId: "r3" },
 ];
 
 export const announcements: Announcement[] = [

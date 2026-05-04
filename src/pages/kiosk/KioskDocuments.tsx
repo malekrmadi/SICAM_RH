@@ -18,7 +18,10 @@ const KioskDocuments = () => {
   const [open, setOpen] = useState(false);
   if (!kioskEmployee) return null;
 
-  const myDocs = documents.filter(d => d.employeeId === kioskEmployee.id);
+  // Cette page = "Bulletin de paie" → n'afficher que les bulletins
+  const myDocs = documents
+    .filter(d => d.employeeId === kioskEmployee.id)
+    .filter(d => d.name.toLowerCase().includes("fiche_paie"));
   const selected = myDocs.find(d => d.id === selectedId) ?? myDocs[0] ?? null;
 
   const print = (name: string) => {
