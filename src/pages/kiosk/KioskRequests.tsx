@@ -2,18 +2,28 @@ import { useAuth } from "@/context/AuthContext";
 import { useApp } from "@/context/AppContext";
 import { Card } from "@/components/ui/card";
 import { formatDateTime } from "@/lib/format";
-import { Inbox, Clock, CheckCircle2, XCircle } from "lucide-react";
+import { Inbox, Clock, CheckCircle2, XCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import { useKioskI18n } from "@/i18n/KioskI18nContext";
+import { useMemo, useState } from "react";
 
 const KioskRequests = () => {
   const { kioskEmployee } = useAuth();
   const { requests } = useApp();
   const { t } = useKioskI18n();
+  const [page, setPage] = useState(1);
   if (!kioskEmployee) return null;
 
   const myReqs = requests
     .filter(r => r.employeeId === kioskEmployee.id)
     .sort((a, b) => +new Date(b.date) - +new Date(a.date));
+
+  const pageSize = 4;
+  const totalPages = Math.max(1, Math.ceil(myReqs.length / pageSize));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pageItems = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return myReqs.slice(start, start + pageSize);
+  }, [myReqs, safePage]);
 
   const kioskStatus = (s: string) => {
     if (s === "Refusé") return { key: "kiosk.status.rejected" as const, icon: XCircle, cls: "bg-destructive/10 text-destructive border-destructive/20" };
@@ -22,7 +32,7 @@ const KioskRequests = () => {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       <div>
         <h1 className="text-2xl font-bold">{t("kiosk.requests.title")}</h1>
         <p className="text-muted-foreground text-sm">{myReqs.length} {myReqs.length > 1 ? "demandes" : "demande"}</p>
@@ -35,7 +45,7 @@ const KioskRequests = () => {
         </Card>
       ) : (
         <div className="space-y-3">
-          {myReqs.map((r) => {
+          {pageItems.map((r) => {
             const st = kioskStatus(r.status);
             const Icon = st.icon;
             return (
@@ -53,6 +63,28 @@ const KioskRequests = () => {
               </Card>
             );
           })}
+
+          <div className="flex items-center justify-between pt-1 no-print">
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border bg-card shadow-sm text-sm font-semibold disabled:opacity-50"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+            >
+              <ChevronLeft className="h-4 w-4" /> ←
+            </button>
+            <div className="text-xs text-muted-foreground font-medium">
+              Page {safePage} / {totalPages}
+            </div>
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border bg-card shadow-sm text-sm font-semibold disabled:opacity-50"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            >
+              → <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       )}
     </div>

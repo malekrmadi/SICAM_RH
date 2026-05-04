@@ -3,12 +3,13 @@ import { useAuth } from "@/context/AuthContext";
 import { useEffect, useMemo, useState } from "react";
 import { SicamLogo } from "@/components/SicamLogo";
 import { useKioskI18n } from "@/i18n/KioskI18nContext";
+import { ChevronLeft } from "lucide-react";
 
 const KioskLayout = () => {
   const { kioskEmployee, logoutKiosk } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { lang, dir, setLang, t } = useKioskI18n();
+  const { lang, setLang, t } = useKioskI18n();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => { if (!kioskEmployee) navigate("/kiosk", { replace: true }); }, [kioskEmployee, navigate]);
@@ -53,43 +54,64 @@ const KioskLayout = () => {
     };
   }, [location.pathname, navigate]);
 
+  const showBack = location.pathname !== "/kiosk/home";
+
   return (
-    <div className="kiosk-shell" dir={dir}>
+    <div className="kiosk-shell">
       <div className="kiosk-phone bg-kiosk-surface">
         <header className="sticky top-0 z-10 bg-card/95 backdrop-blur border-b border-border no-print">
-          <div className="px-4 py-3 flex items-center gap-3">
-            <div className="shrink-0">
-              <SicamLogo className="[&_.text-muted-foreground]:text-muted-foreground" />
+          <div className="px-4 py-3">
+            {/* Ligne 1: logo (gauche) / date+heure (droite) */}
+            <div className="flex items-start justify-between gap-3">
+              <div className="shrink-0">
+                <SicamLogo className="[&_.text-muted-foreground]:text-muted-foreground" />
+              </div>
+              <div className="shrink-0 text-end">
+                <div className="text-[11px] text-muted-foreground leading-tight whitespace-nowrap">{dateTimeLabel}</div>
+                <div className="mt-1 flex items-center justify-end gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setLang("fr")}
+                    className={`px-2 py-1 rounded-md text-[11px] border ${lang === "fr" ? "bg-foreground text-background border-foreground" : "bg-card text-foreground border-border"}`}
+                  >
+                    FR
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang("ar")}
+                    className={`px-2 py-1 rounded-md text-[11px] border ${lang === "ar" ? "bg-foreground text-background border-foreground" : "bg-card text-foreground border-border"}`}
+                  >
+                    AR
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div className="flex-1 text-center min-w-0">
-              <div className="text-sm font-semibold truncate">{kioskEmployee.fullName}</div>
-              <div className="text-xs text-muted-foreground font-mono truncate">{kioskEmployee.badgeId}</div>
-            </div>
-
-            <div className="shrink-0 text-end">
-              <div className="text-[11px] text-muted-foreground leading-tight whitespace-nowrap">{dateTimeLabel}</div>
-              <div className="mt-1 flex items-center justify-end gap-1">
-                <button
-                  type="button"
-                  onClick={() => setLang("fr")}
-                  className={`px-2 py-1 rounded-md text-[11px] border ${lang === "fr" ? "bg-foreground text-background border-foreground" : "bg-card text-foreground border-border"}`}
-                >
-                  FR
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang("ar")}
-                  className={`px-2 py-1 rounded-md text-[11px] border ${lang === "ar" ? "bg-foreground text-background border-foreground" : "bg-card text-foreground border-border"}`}
-                >
-                  AR
-                </button>
+            {/* Ligne 2: employé + matricule (pleine largeur, alignement propre) */}
+            <div className="mt-2 flex items-baseline justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-sm font-semibold truncate">{kioskEmployee.fullName}</div>
+                <div className="text-xs text-muted-foreground font-mono truncate">Matricule : {kioskEmployee.badgeId}</div>
               </div>
             </div>
           </div>
         </header>
 
-        <main className="kiosk-page">
+        {/* Bouton retour mobile, fixe sous le header */}
+        {showBack && (
+          <div className="sticky top-[104px] z-10 px-4 pt-3 pb-1 bg-kiosk-surface/90 backdrop-blur no-print">
+            <button
+              type="button"
+              onClick={() => navigate("/kiosk/home")}
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border bg-card shadow-sm text-sm font-semibold"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              {t("kiosk.back")}
+            </button>
+          </div>
+        )}
+
+        <main className="kiosk-page flex-1">
           <Outlet />
           <div className="mt-6 text-[11px] text-muted-foreground text-center no-print">{t("kiosk.autoHome")}</div>
           <div className="mt-2 text-[11px] text-muted-foreground text-center no-print">

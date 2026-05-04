@@ -7,7 +7,6 @@ import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { useKioskI18n } from "@/i18n/KioskI18nContext";
-import { toast } from "sonner";
 import { HandCoins } from "lucide-react";
 
 const KioskLoan = () => {
@@ -24,8 +23,14 @@ const KioskLoan = () => {
     const subject = lang === "ar" ? "طلب قرض" : "Demande de prêt";
     const msg = `${lang === "ar" ? "المبلغ" : "Montant"}: ${amount || "-"}\n${note ? (lang === "ar" ? "ملاحظة" : "Note") + ": " + note : ""}`.trim();
     createRequest({ employeeId: kioskEmployee.id, type: "Autre", subject, message: msg });
-    toast.success(lang === "ar" ? "تم إرسال الطلب" : "Demande envoyée");
-    navigate("/kiosk/home");
+    navigate("/kiosk/confirm", {
+      state: {
+        title: lang === "ar" ? "تم إرسال طلب القرض" : "Demande de prêt envoyée",
+        message: lang === "ar"
+          ? "طلبك قيد المعالجة من طرف الموارد البشرية."
+          : "Votre demande est en cours de traitement par la RH.",
+      },
+    });
   };
 
   return (
@@ -50,14 +55,14 @@ const KioskLoan = () => {
 
         <div className="space-y-2">
           <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{lang === "ar" ? "ملاحظة (اختياري)" : "Note (optionnel)"}</div>
-          <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={4} placeholder={lang === "ar" ? "اكتب سطرًا واحدًا..." : "Une phrase suffit…"} />
+          <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} placeholder={lang === "ar" ? "اكتب سطرًا واحدًا..." : "Une phrase suffit…"} />
         </div>
 
-        <Button className="w-full h-14 text-lg" onClick={submit}>
+        <Button className="w-full h-12 text-base" onClick={submit}>
           {t("kiosk.send")}
         </Button>
 
-        <Button variant="outline" className="w-full h-14 text-lg" onClick={() => navigate("/kiosk/home")}>
+        <Button variant="outline" className="w-full h-12 text-base" onClick={() => navigate("/kiosk/home")}>
           {t("kiosk.back")}
         </Button>
       </div>

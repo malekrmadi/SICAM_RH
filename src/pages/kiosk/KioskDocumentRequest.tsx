@@ -5,7 +5,6 @@ import { useApp } from "@/context/AppContext";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useKioskI18n } from "@/i18n/KioskI18nContext";
-import { toast } from "sonner";
 import { FileSignature, FileText } from "lucide-react";
 
 const docTypes = [
@@ -28,8 +27,14 @@ const KioskDocumentRequest = () => {
     const subject = lang === "ar" ? "طلب وثيقة" : "Demande de document";
     const msg = `${lang === "ar" ? "النوع" : "Type"}: ${lang === "ar" ? chosen.ar : chosen.fr}`;
     createRequest({ employeeId: kioskEmployee.id, type: "Attestation de travail", subject, message: msg });
-    toast.success(lang === "ar" ? "تم إرسال الطلب" : "Demande envoyée");
-    navigate("/kiosk/home");
+    navigate("/kiosk/confirm", {
+      state: {
+        title: lang === "ar" ? "تم إرسال طلب الوثيقة" : "Demande de document envoyée",
+        message: lang === "ar"
+          ? "طلبك قيد المعالجة. سيتم إعلامك عند توفر الوثيقة."
+          : "Votre demande est en cours de traitement. Vous serez notifié quand le document sera prêt.",
+      },
+    });
   };
 
   return (

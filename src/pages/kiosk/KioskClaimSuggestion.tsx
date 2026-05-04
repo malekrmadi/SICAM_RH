@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useKioskI18n } from "@/i18n/KioskI18nContext";
-import { toast } from "sonner";
 import { MessageSquareWarning } from "lucide-react";
 
 const KioskClaimSuggestion = () => {
@@ -21,8 +20,14 @@ const KioskClaimSuggestion = () => {
   const submit = () => {
     const subject = lang === "ar" ? "شكوى / اقتراح" : "Réclamation / suggestion";
     createRequest({ employeeId: kioskEmployee.id, type: "Réclamation", subject, message: text.trim() || (lang === "ar" ? "(بدون نص)" : "(sans texte)") });
-    toast.success(lang === "ar" ? "تم الإرسال" : "Envoyé");
-    navigate("/kiosk/home");
+    navigate("/kiosk/confirm", {
+      state: {
+        title: lang === "ar" ? "تم إرسال الرسالة" : "Message envoyé",
+        message: lang === "ar"
+          ? "شكراً لك. سيتم معالجة رسالتك."
+          : "Merci. Votre message sera traité.",
+      },
+    });
   };
 
   return (
@@ -43,15 +48,15 @@ const KioskClaimSuggestion = () => {
         <Textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
-          rows={5}
+          rows={4}
           placeholder={lang === "ar" ? "اكتب هنا..." : "Écrivez ici…"}
         />
 
-        <Button className="w-full h-14 text-lg" onClick={submit}>
+        <Button className="w-full h-12 text-base" onClick={submit}>
           {t("kiosk.send")}
         </Button>
 
-        <Button variant="outline" className="w-full h-14 text-lg" onClick={() => navigate("/kiosk/home")}>
+        <Button variant="outline" className="w-full h-12 text-base" onClick={() => navigate("/kiosk/home")}>
           {t("kiosk.back")}
         </Button>
       </div>

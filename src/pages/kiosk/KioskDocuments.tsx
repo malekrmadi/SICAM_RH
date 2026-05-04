@@ -8,12 +8,14 @@ import { toast } from "sonner";
 import { useKioskI18n } from "@/i18n/KioskI18nContext";
 import { DocumentPreview } from "@/components/kiosk/DocumentPreview";
 import { useState } from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 const KioskDocuments = () => {
   const { kioskEmployee } = useAuth();
   const { documents } = useApp();
   const { t, lang } = useKioskI18n();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   if (!kioskEmployee) return null;
 
   const myDocs = documents.filter(d => d.employeeId === kioskEmployee.id);
@@ -38,43 +40,90 @@ const KioskDocuments = () => {
         </Card>
       ) : (
         <>
-          {selected && (
-            <div className="print-area">
-              <DocumentPreview
-                title={selected.name}
-                subtitle={`${kioskEmployee.fullName} • ${kioskEmployee.badgeId} • ${formatDateTime(selected.date)}`}
-              />
-            </div>
-          )}
-
           <div className="space-y-3 no-print">
             {myDocs.map(d => (
               <button
                 key={d.id}
-                className={`w-full text-left rounded-2xl border px-4 py-4 transition-colors ${selected?.id === d.id ? "border-foreground bg-foreground text-background" : "border-border bg-card"}`}
-                onClick={() => setSelectedId(d.id)}
+                className="kiosk-list-item"
+                onClick={() => {
+                  setSelectedId(d.id);
+                  setOpen(true);
+                }}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="font-semibold truncate flex items-center gap-2">
-                      <FileText className="h-5 w-5 shrink-0" />
-                      {d.name}
-                    </div>
-                    <div className={`text-xs mt-1 ${selected?.id === d.id ? "text-background/70" : "text-muted-foreground"}`}>
-                      {formatDateTime(d.date)}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="kiosk-list-icon bg-success/12 text-success">
+                      <FileText className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-semibold truncate">{d.name}</div>
+                      <div className="text-xs text-muted-foreground mt-1">{formatDateTime(d.date)} • {d.sizeKb} Ko</div>
                     </div>
                   </div>
-                  <div className="text-xs whitespace-nowrap">{d.sizeKb} Ko</div>
+                  <div className="text-muted-foreground">›</div>
                 </div>
               </button>
             ))}
-
-            {selected && (
-              <Button className="w-full h-14 text-lg" onClick={() => print(selected.name)}>
-                <Printer className="h-5 w-5 mr-2" /> {t("kiosk.print")}
-              </Button>
-            )}
           </div>
+
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogContent className="p-4 sm:p-6 max-w-[520px]">
+              <div className="flex items-center justify-between gap-3">
+                <DialogTitle className="text-base font-semibold">
+                  {lang === "ar" ? "معاينة الوثيقة" : "Prévisualisation"}
+                </DialogTitle>
+              </div>
+
+              {selected && (
+                <div className="print-area">
+                  <DocumentPreview
+                    title={selected.name.replace(".pdf", "").replace(/_/g, " ")}
+                    subtitle={`${kioskEmployee.fullName} • Matricule ${kioskEmployee.badgeId} • ${formatDateTime(selected.date)}`}
+                    lines={
+                      selected.name.toLowerCase().includes("fiche_paie")
+                        ? [
+                            "BULLETIN DE PAIE — Mars 2026",
+                            "",
+                            `Employé : ${kioskEmployee.fullName}`,
+                            `Matricule : ${kioskEmployee.badgeId}`,
+                            `Service : ${kioskEmployee.department}`,
+                            "",
+                            "RÉMUNÉRATION (mock)",
+                            "Salaire de base : 1 480,000 TND",
+                            "Prime de rendement : 120,000 TND",
+                            "Prime de transport : 45,000 TND",
+                            "Heures supplémentaires : 60,000 TND",
+                            "",
+                            "Retenues : 210,000 TND",
+                            "NET À PAYER : 1 495,000 TND",
+                          ]
+                        : selected.name.toLowerCase().includes("attestation")
+                          ? [
+                              "ATTESTATION DE TRAVAIL",
+                              "",
+                              "Nous soussignés, SICAM, attestons que :",
+                              `M./Mme ${kioskEmployee.fullName}, matricule ${kioskEmployee.badgeId},`,
+                              `occupe le poste de ${kioskEmployee.position} au sein du service ${kioskEmployee.department}.`,
+                              "",
+                              "La présente attestation est délivrée à l’intéressé(e) pour servir et valoir ce que de droit.",
+                              "",
+                              `Fait à Tunis, le ${new Date().toLocaleDateString("fr-FR")}`,
+                            ]
+                          : undefined
+                    }
+                  />
+                </div>
+              )}
+
+              {selected && (
+                <div className="no-print">
+                  <Button className="w-full h-12 text-base" onClick={() => print(selected.name)}>
+                    <Printer className="h-5 w-5 mr-2" /> {t("kiosk.print")}
+                  </Button>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
         </>
       )}
     </div>

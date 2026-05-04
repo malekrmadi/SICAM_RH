@@ -33,7 +33,6 @@ const dict: Dict = {
 
 interface KioskI18nValue {
   lang: KioskLang;
-  dir: "ltr" | "rtl";
   setLang: (l: KioskLang) => void;
   t: (key: keyof typeof dict) => string;
 }
@@ -42,19 +41,16 @@ const KioskI18nContext = createContext<KioskI18nValue | null>(null);
 
 export const KioskI18nProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLang] = useState<KioskLang>("fr");
-  const dir: "ltr" | "rtl" = lang === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dir = dir;
-  }, [lang, dir]);
+  }, [lang]);
 
   const value = useMemo<KioskI18nValue>(() => ({
     lang,
-    dir,
     setLang,
     t: (key) => dict[key][lang],
-  }), [lang, dir]);
+  }), [lang]);
 
   return <KioskI18nContext.Provider value={value}>{children}</KioskI18nContext.Provider>;
 };

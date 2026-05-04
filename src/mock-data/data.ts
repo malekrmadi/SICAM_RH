@@ -7,19 +7,19 @@ import type {
 } from "./types";
 
 export const employees: Employee[] = [
-  { id: "e1", badgeId: "SG-1042", fullName: "Karim Benali", department: "Production", position: "Opérateur ligne 3", leaveBalance: 12, hireDate: "2019-03-12" },
-  { id: "e2", badgeId: "SG-1078", fullName: "Yasmine Haddad", department: "Qualité", position: "Technicienne qualité", leaveBalance: 18, hireDate: "2021-06-01" },
-  { id: "e3", badgeId: "SG-1101", fullName: "Mohamed Saïdi", department: "Maintenance", position: "Électromécanicien", leaveBalance: 7, hireDate: "2017-11-23" },
-  { id: "e4", badgeId: "SG-1133", fullName: "Amina Khelifi", department: "Logistique", position: "Cariste", leaveBalance: 21, hireDate: "2022-02-14" },
-  { id: "e5", badgeId: "SG-1167", fullName: "Sami Trabelsi", department: "Production", position: "Chef d'équipe", leaveBalance: 9, hireDate: "2015-09-04" },
-  { id: "e6", badgeId: "SG-1189", fullName: "Leïla Mansouri", department: "RH", position: "Assistante RH", leaveBalance: 15, hireDate: "2020-01-20" },
-  { id: "e7", badgeId: "SG-1204", fullName: "Hichem Brahimi", department: "Production", position: "Opérateur conditionnement", leaveBalance: 11, hireDate: "2018-07-30" },
-  { id: "e8", badgeId: "SG-1221", fullName: "Sonia Cherif", department: "Qualité", position: "Auditrice interne", leaveBalance: 20, hireDate: "2021-10-11" },
-  { id: "e9", badgeId: "SG-1245", fullName: "Walid Gharbi", department: "Maintenance", position: "Technicien froid", leaveBalance: 5, hireDate: "2016-04-05" },
-  { id: "e10", badgeId: "SG-1267", fullName: "Rania Belkacem", department: "Logistique", position: "Agent expédition", leaveBalance: 14, hireDate: "2023-01-09" },
-  { id: "e11", badgeId: "SG-1290", fullName: "Nabil Aouadi", department: "Production", position: "Opérateur ligne 1", leaveBalance: 8, hireDate: "2019-08-17" },
-  { id: "e12", badgeId: "SG-1312", fullName: "Imen Daoud", department: "Production", position: "Opératrice ligne 2", leaveBalance: 16, hireDate: "2020-05-03" },
-  { id: "e13", badgeId: "SG-1334", fullName: "Tarek Mahjoub", department: "Maintenance", position: "Chef maintenance", leaveBalance: 22, hireDate: "2014-12-01" },
+  { id: "e1", badgeId: "SC-1042", fullName: "Karim Benali", department: "Production", position: "Opérateur ligne 3", leaveBalance: 12, hireDate: "2019-03-12" },
+  { id: "e2", badgeId: "SC-1078", fullName: "Yasmine Haddad", department: "Qualité", position: "Technicienne qualité", leaveBalance: 18, hireDate: "2021-06-01" },
+  { id: "e3", badgeId: "SC-1101", fullName: "Mohamed Saïdi", department: "Maintenance", position: "Électromécanicien", leaveBalance: 7, hireDate: "2017-11-23" },
+  { id: "e4", badgeId: "SC-1133", fullName: "Amina Khelifi", department: "Logistique", position: "Cariste", leaveBalance: 21, hireDate: "2022-02-14" },
+  { id: "e5", badgeId: "SC-1167", fullName: "Sami Trabelsi", department: "Production", position: "Chef d'équipe", leaveBalance: 9, hireDate: "2015-09-04" },
+  { id: "e6", badgeId: "SC-1189", fullName: "Leïla Mansouri", department: "RH", position: "Assistante RH", leaveBalance: 15, hireDate: "2020-01-20" },
+  { id: "e7", badgeId: "SC-1204", fullName: "Hichem Brahimi", department: "Production", position: "Opérateur conditionnement", leaveBalance: 11, hireDate: "2018-07-30" },
+  { id: "e8", badgeId: "SC-1221", fullName: "Sonia Cherif", department: "Qualité", position: "Auditrice interne", leaveBalance: 20, hireDate: "2021-10-11" },
+  { id: "e9", badgeId: "SC-1245", fullName: "Walid Gharbi", department: "Maintenance", position: "Technicien froid", leaveBalance: 5, hireDate: "2016-04-05" },
+  { id: "e10", badgeId: "SC-1267", fullName: "Rania Belkacem", department: "Logistique", position: "Agent expédition", leaveBalance: 14, hireDate: "2023-01-09" },
+  { id: "e11", badgeId: "SC-1290", fullName: "Nabil Aouadi", department: "Production", position: "Opérateur ligne 1", leaveBalance: 8, hireDate: "2019-08-17" },
+  { id: "e12", badgeId: "SC-1312", fullName: "Imen Daoud", department: "Production", position: "Opératrice ligne 2", leaveBalance: 16, hireDate: "2020-05-03" },
+  { id: "e13", badgeId: "SC-1334", fullName: "Tarek Mahjoub", department: "Maintenance", position: "Chef maintenance", leaveBalance: 22, hireDate: "2014-12-01" },
 ];
 
 const today = new Date();

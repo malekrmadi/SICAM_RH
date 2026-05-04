@@ -27,6 +27,7 @@ import KioskLoan from "./pages/kiosk/KioskLoan";
 import KioskDocumentRequest from "./pages/kiosk/KioskDocumentRequest";
 import KioskProcedures from "./pages/kiosk/KioskProcedures";
 import KioskClaimSuggestion from "./pages/kiosk/KioskClaimSuggestion";
+import KioskConfirmation from "./pages/kiosk/KioskConfirmation";
 
 const queryClient = new QueryClient();
 
@@ -67,6 +68,7 @@ const App = () => (
                   <Route path="procedures" element={<KioskProcedures />} />
                   <Route path="claim" element={<KioskClaimSuggestion />} />
                   <Route path="requests" element={<KioskRequests />} />
+                  <Route path="confirm" element={<KioskConfirmation />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

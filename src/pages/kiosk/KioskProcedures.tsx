@@ -1,40 +1,71 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useKioskI18n } from "@/i18n/KioskI18nContext";
-import { BookOpen, ShieldCheck, HardHat, Flame } from "lucide-react";
+import { BookOpen, ClipboardCheck, Wallet, FileBadge, ChevronRight, Printer } from "lucide-react";
 import { DocumentPreview } from "@/components/kiosk/DocumentPreview";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { toast } from "sonner";
 
 const procedures = [
   {
-    id: "safety",
-    fr: "Sécurité en atelier",
-    ar: "السلامة في الورشة",
-    icon: ShieldCheck,
-    lines: ["Règles essentielles de sécurité.", "Portez les EPI.", "Signalez tout danger immédiatement."],
+    id: "leave",
+    fr: "Procédure congé",
+    ar: "إجراء الإجازة",
+    icon: ClipboardCheck,
+    lines: [
+      "PROCÉDURE CONGÉ (SICAM)",
+      "",
+      "1) Choisir la période souhaitée.",
+      "2) Soumettre la demande via la borne.",
+      "3) Validation chef hiérarchique puis RH.",
+      "",
+      "Délai moyen : 24–72h.",
+    ],
   },
   {
-    id: "ppe",
-    fr: "Port des EPI",
-    ar: "معدات الوقاية الشخصية",
-    icon: HardHat,
-    lines: ["Casque / gants / lunettes selon poste.", "EPI obligatoire en zone production."],
+    id: "advance",
+    fr: "Procédure avance",
+    ar: "إجراء السلفة",
+    icon: Wallet,
+    lines: [
+      "PROCÉDURE AVANCE (SICAM)",
+      "",
+      "1) Saisir le montant souhaité.",
+      "2) Ajouter une courte justification (optionnel).",
+      "3) Validation RH.",
+      "",
+      "Réponse : selon calendrier paie.",
+    ],
   },
   {
-    id: "fire",
-    fr: "Procédure incendie",
-    ar: "إجراءات الحريق",
-    icon: Flame,
-    lines: ["Gardez votre calme.", "Suivez les issues de secours.", "Rendez-vous au point de rassemblement."],
+    id: "admin",
+    fr: "Procédure administrative",
+    ar: "إجراء إداري",
+    icon: FileBadge,
+    lines: [
+      "PROCÉDURE ADMINISTRATIVE (SICAM)",
+      "",
+      "Documents courants :",
+      "- Attestation de travail",
+      "- Attestation de salaire",
+      "- Validation congé",
+      "",
+      "Délai : 24–48h (selon charge RH).",
+    ],
   },
 ];
 
 const KioskProcedures = () => {
   const { t, lang } = useKioskI18n();
-  const navigate = useNavigate();
   const [selected, setSelected] = useState(procedures[0].id);
   const selectedProc = procedures.find((p) => p.id === selected)!;
+  const [open, setOpen] = useState(false);
+
+  const print = (name: string) => {
+    toast.success(`${lang === "ar" ? "طباعة" : "Impression"} : ${name}`);
+    setTimeout(() => window.print(), 400);
+  };
 
   return (
     <div className="space-y-4 animate-fade-in">
@@ -50,39 +81,49 @@ const KioskProcedures = () => {
         </div>
       </Card>
 
-      <DocumentPreview
-        title={lang === "ar" ? selectedProc.ar : selectedProc.fr}
-        subtitle={lang === "ar" ? "إجراء (نموذج)" : "Procédure (mock)"}
-        lines={selectedProc.lines}
-      />
-
       <div className="space-y-3 no-print">
         {procedures.map((p) => {
           const Icon = p.icon;
-          const active = p.id === selected;
           return (
             <button
               key={p.id}
-              onClick={() => setSelected(p.id)}
-              className={`w-full text-left rounded-2xl border px-4 py-4 transition-colors ${
-                active ? "border-foreground bg-foreground text-background" : "border-border bg-card"
-              }`}
+              className="kiosk-list-item"
+              onClick={() => {
+                setSelected(p.id);
+                setOpen(true);
+              }}
             >
-              <div className="flex items-center justify-between gap-3">
-                <div className="font-semibold flex items-center gap-2">
+              <span className="flex items-center gap-3 min-w-0">
+                <span className="kiosk-list-icon bg-primary/12 text-primary">
                   <Icon className="h-5 w-5" />
-                  {lang === "ar" ? p.ar : p.fr}
-                </div>
-                <div className={`text-xs ${active ? "text-background/70" : "text-muted-foreground"}`}>›</div>
-              </div>
+                </span>
+                <span className="font-semibold truncate">{lang === "ar" ? p.ar : p.fr}</span>
+              </span>
+              <ChevronRight className="h-5 w-5 text-muted-foreground" />
             </button>
           );
         })}
-
-        <Button variant="outline" className="w-full h-14 text-lg" onClick={() => navigate("/kiosk/home")}>
-          {t("kiosk.back")}
-        </Button>
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="p-4 sm:p-6">
+          <DialogTitle className="text-base font-semibold">
+            {lang === "ar" ? "معاينة الإجراء" : "Prévisualisation procédure"}
+          </DialogTitle>
+          <div className="print-area">
+            <DocumentPreview
+              title={lang === "ar" ? selectedProc.ar : selectedProc.fr}
+              subtitle={lang === "ar" ? "SICAM — (mock)" : "SICAM — (mock)"}
+              lines={selectedProc.lines}
+            />
+          </div>
+          <div className="no-print">
+            <Button className="w-full h-12 text-base" onClick={() => print(lang === "ar" ? selectedProc.ar : selectedProc.fr)}>
+              <Printer className="h-5 w-5 mr-2" /> {t("kiosk.print")}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

@@ -61,7 +61,7 @@ const Landing = () => {
 
         <div className="max-w-4xl mx-auto mt-10 p-4 rounded-lg bg-muted/50 border border-border text-sm text-muted-foreground">
           <strong className="text-foreground">Démo :</strong> Espace RH — n'importe quel email + mot de passe (3+ caractères). 
-          Borne — utilisez un badge ex. <code className="px-1.5 py-0.5 bg-card rounded border border-border">SG-1042</code>, <code className="px-1.5 py-0.5 bg-card rounded border border-border">SG-1078</code>.
+          Borne — utilisez un badge ex. <code className="px-1.5 py-0.5 bg-card rounded border border-border">SC-1042</code>, <code className="px-1.5 py-0.5 bg-card rounded border border-border">SC-1078</code>.
         </div>
       </main>
 

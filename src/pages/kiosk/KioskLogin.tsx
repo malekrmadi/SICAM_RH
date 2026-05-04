@@ -11,7 +11,7 @@ import { useKioskI18n } from "@/i18n/KioskI18nContext";
 const KioskLogin = () => {
   const { loginKiosk } = useAuth();
   const navigate = useNavigate();
-  const { t, dir } = useKioskI18n();
+  const { t } = useKioskI18n();
   const [badge, setBadge] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -30,7 +30,7 @@ const KioskLogin = () => {
   };
 
   return (
-    <div className="kiosk-shell" dir={dir}>
+    <div className="kiosk-shell">
       <div className="kiosk-phone">
         <header className="bg-card border-b border-border px-4 py-4">
           <SicamLogo />
@@ -61,7 +61,7 @@ const KioskLogin = () => {
               {t("kiosk.connect")}
             </Button>
             <div className="text-center text-[11px] text-muted-foreground pt-1">
-              Badges démo : <span className="font-mono">SG-1042</span>, <span className="font-mono">SG-1078</span>, <span className="font-mono">SG-1101</span>
+              Badges démo : <span className="font-mono">SC-1042</span>, <span className="font-mono">SC-1078</span>, <span className="font-mono">SC-1101</span>
             </div>
           </form>
         </main>
