@@ -10,7 +10,7 @@ import { FileSignature, FileText } from "lucide-react";
 const docTypes = [
   { id: "work", fr: "Attestation de travail", ar: "شهادة عمل" },
   { id: "salary", fr: "Attestation de salaire", ar: "شهادة راتب" },
-  { id: "residence", fr: "Attestation de résidence", ar: "شهادة إقامة" },
+  { id: "residence", fr: "Attestation de résidence", ar: "شهادة ترسيم" },
 ];
 
 const KioskDocumentRequest = () => {

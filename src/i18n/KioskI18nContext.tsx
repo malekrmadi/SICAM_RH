@@ -14,7 +14,7 @@ const dict: Dict = {
   "kiosk.unknownBadge": { fr: "Badge inconnu", ar: "بطاقة غير معروفة" },
   "kiosk.welcome": { fr: "Bienvenue", ar: "مرحباً" },
   "kiosk.home": { fr: "Accueil", ar: "الرئيسية" },
-  "kiosk.payslip": { fr: "Bulletin de paie", ar: "قسيمة الراتب" },
+  "kiosk.payslip": { fr: "Bulletin de paie", ar: "كشف رواتب" },
   "kiosk.loan": { fr: "Demande de prêt", ar: "طلب قرض" },
   "kiosk.docRequest": { fr: "Demande de document", ar: "طلب وثيقة" },
   "kiosk.procedures": { fr: "Documentation & procédures", ar: "التوثيق والإجراءات" },
